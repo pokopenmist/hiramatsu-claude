@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>株式会社ひらまつ | Hiramatsu Inc.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Serif+JP:wght@200;300;400;500;600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --crimson: #8B0000;
+            --crimson-dark: #5C0000;
+            --crimson-light: #A52A2A;
+            --gold: #C9A962;
+            --gold-light: #D4BC7A;
+            --cream: #FAF8F5;
+            --charcoal: #1A1A1A;
+            --charcoal-light: #2D2D2D;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Serif JP', serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* ローディングアニメーション */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-light) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            letter-spacing: 0.5em;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        .loader-line {
+            width: 200px;
+            height: 1px;
+            background: rgba(201, 169, 98, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loader-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: lineMove 1.5s ease infinite;
+        }
+
+        @keyframes lineMove {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ナビゲーション */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: transparent;
+            transition: all 0.4s ease;
+        }
+
+        .nav.scrolled {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 4rem;
+        }
+
+        .nav-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--cream);
+            letter-spacing: 0.3em;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            color: var(--cream);
+            text-decoration: none;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ヒーローセクション */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--crimson-dark) 50%, var(--charcoal) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(139, 0, 0, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(139, 0, 0, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            opacity: 0;
+            animation: heroFadeIn 1.5s ease 2s forwards;
+        }
+
+        @keyframes heroFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--gold);
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .hero-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 4rem;
+            font-weight: 200;
+            color: var(--cream);
+            letter-spacing: 0.3em;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .hero-title span {
+            display: block;
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            letter-spacing: 0.2em;
+            margin-top: 1.5rem;
+            font-weight: 300;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            animation: heroFadeIn 1s ease 2.5s forwards;
+        }
+
+        .hero-scroll span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.75rem;
+            color: var(--cream);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s ease infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(1); }
+            50% { opacity: 1; transform: scaleY(1.2); }
+        }
+
+        /* パーパスセクション */
+        .purpose {
+            padding: 10rem 4rem;
+            background: var(--cream);
+            text-align: center;
+            position: relative;
+        }
+
+        .purpose::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 80px;
+            background: linear-gradient(to bottom, var(--crimson), transparent);
+        }
+
+        .section-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.85rem;
+            color: var(--crimson);
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+        }
+
+        .purpose-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            color: var(--charcoal);
+            margin-bottom: 3rem;
+            letter-spacing: 0.15em;
+        }
+
+        .purpose-title em {
+            font-style: normal;
+            color: var(--crimson);
+        }
+
+        .purpose-desc {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--charcoal);
+            line-height: 2.2;
+            font-weight: 300;
+        }
+
+        /* ビジョン・ミッション */
+        .vision-mission {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 80vh;
+        }
+
+        .vision-block, .mission-block {
+            padding: 6rem 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vision-block {
+            background: var(--charcoal);
+            color: var(--cream);
+        }
+
+        .mission-block {
+            background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+            color: var(--cream);
+        }
+
+        .vm-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.4em;
+            color: var(--gold);
+            margin-bottom: 2rem;
+        }
+
+        .vm-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.8rem;
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            letter-spacing: 0.1em;
+        }
+
+        .vm-desc {
+            font-size: 0.95rem;
+            line-height: 2;
+            opacity: 0.85;
+            font-weight: 300;
+        }
+
+        /* 事業セクション */
+        .business {
+            padding: 10rem 4rem;
+            background: var(--cream);
+        }
+
+        .business-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .business-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: var(--charcoal);
+            letter-spacing: 0.15em;
+        }
+
+        .business-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .business-card {
+            background: var(--charcoal);
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            cursor: pointer;
+        }
+
+        .business-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--crimson), var(--gold));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .business-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .business-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-number {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: var(--crimson);
+            opacity: 0.3;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.3rem;
+            color: var(--cream);
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+            font-weight: 400;
+        }
+
+        .card-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.85rem;
+            color: var(--gold);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--cream);
+            opacity: 0.7;
+            line-height: 1.9;
+            font-weight: 300;
+        }
+
+        /* ブランドセクション */
+        .brands {
+            padding: 10rem 4rem;
+            background: linear-gradient(180deg, var(--charcoal) 0%, var(--charcoal-light) 100%);
+        }
+
+        .brands-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .brands-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: var(--cream);
+            letter-spacing: 0.15em;
+        }
+
+        .brands-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            color: var(--gold);
+            letter-spacing: 0.3em;
+            margin-top: 1rem;
+        }
+
+        .brands-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .brand-item {
+            text-align: center;
+            padding: 2rem;
+            min-width: 280px;
+            border: 1px solid rgba(201, 169, 98, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .brand-item:hover {
+            border-color: var(--gold);
+            background: rgba(201, 169, 98, 0.05);
+        }
+
+        .brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--cream);
+            letter-spacing: 0.15em;
+            margin-bottom: 0.5rem;
+        }
+
+        .brand-type {
+            font-size: 0.8rem;
+            color: var(--gold);
+            letter-spacing: 0.2em;
+        }
+
+        /* 数字セクション */
+        .numbers {
+            padding: 8rem 4rem;
+            background: var(--crimson);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .numbers::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .number-item {
+            text-align: center;
+        }
+
+        .number-value {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            color: var(--cream);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .number-unit {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--gold-light);
+            letter-spacing: 0.2em;
+        }
+
+        .number-label {
+            font-size: 0.9rem;
+            color: var(--cream);
+            opacity: 0.8;
+            margin-top: 1rem;
+            letter-spacing: 0.1em;
+            font-weight: 300;
+        }
+
+        /* 沿革セクション */
+        .history {
+            padding: 10rem 4rem;
+            background: var(--cream);
+        }
+
+        .history-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .history-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: var(--charcoal);
+            letter-spacing: 0.15em;
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, var(--crimson), var(--gold));
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-year {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--crimson);
+            width: 45%;
+            text-align: center;
+        }
+
+        .timeline-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--crimson);
+            border-radius: 50%;
+            position: relative;
+            z-index: 1;
+            margin: 0 1rem;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 1.5rem;
+            background: white;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .timeline-content h4 {
+            font-size: 1rem;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        .timeline-content p {
+            font-size: 0.85rem;
+            color: var(--charcoal);
+            opacity: 0.7;
+            font-weight: 300;
+        }
+
+        /* フッター */
+        .footer {
+            background: var(--charcoal);
+            padding: 6rem 4rem 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .footer-brand {
+            padding-right: 2rem;
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            letter-spacing: 0.3em;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-tagline {
+            font-size: 0.95rem;
+            color: var(--cream);
+            opacity: 0.7;
+            line-height: 2;
+            font-weight: 300;
+        }
+
+        .footer-section h5 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.85rem;
+            color: var(--gold);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            font-size: 0.9rem;
+            color: var(--cream);
+            text-decoration: none;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .footer-copyright {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.8rem;
+            color: var(--cream);
+            opacity: 0.5;
+            letter-spacing: 0.15em;
+        }
+
+        /* アニメーション用クラス */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* レスポンシブ */
+        @media (max-width: 1024px) {
+            .vision-mission {
+                grid-template-columns: 1fr;
+            }
+
+            .business-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .numbers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                padding: 1rem 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .purpose, .business, .brands, .history {
+                padding: 5rem 2rem;
+            }
+
+            .purpose-title, .business-title, .brands-title, .history-title {
+                font-size: 1.8rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+                align-items: flex-start;
+                padding-left: 50px;
+            }
+
+            .timeline-year {
+                width: 100%;
+                text-align: left;
+                margin-bottom: 0.5rem;
+            }
+
+            .timeline-dot {
+                position: absolute;
+                left: 14px;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ローディングスクリーン -->
+    <div class="loader" id="loader">
+        <div class="loader-logo">HIRAMATSU</div>
+        <div class="loader-line"></div>
+    </div>
+
+    <!-- ナビゲーション -->
+    <nav class="nav" id="nav">
+        <a href="#" class="nav-logo">HIRAMATSU</a>
+        <ul class="nav-links">
+            <li><a href="#purpose">Purpose</a></li>
+            <li><a href="#business">Business</a></li>
+            <li><a href="#brands">Brands</a></li>
+            <li><a href="#history">History</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- ヒーローセクション -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-tagline">Since 1982</p>
+            <h1 class="hero-title">
+                美しい味を、未来へ。
+                <span>Beautiful Taste, For the Future.</span>
+            </h1>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- パーパスセクション -->
+    <section class="purpose" id="purpose">
+        <p class="section-label fade-in">Our Purpose</p>
+        <h2 class="purpose-title fade-in">
+            <em>美しい味</em>を、未来へ。
+        </h2>
+        <p class="purpose-desc fade-in">
+            1982年の創業以来、私たちは「食」を通じて人々の心を動かし、
+            かけがえのない時間を創造してまいりました。<br>
+            フランス料理・イタリア料理の伝統を守りながら、
+            常に新しい美食の可能性を追求し続けています。
+        </p>
+    </section>
+
+    <!-- ビジョン・ミッション -->
+    <section class="vision-mission">
+        <div class="vision-block fade-in">
+            <p class="vm-label">Vision</p>
+            <h3 class="vm-title">この世界を、<br>食の感動で繋がる<br>大きなテーブルに</h3>
+            <p class="vm-desc">
+                国境や文化を超え、食がもたらす感動で世界中の人々が
+                一つのテーブルを囲むような、そんな未来を目指しています。
+            </p>
+        </div>
+        <div class="mission-block fade-in">
+            <p class="vm-label">Mission</p>
+            <h3 class="vm-title">食の可能性を広げ、<br>心ゆさぶる「時」を<br>提供する</h3>
+            <p class="vm-desc">
+                最高の料理とおもてなしで、お客様の人生に寄り添い、
+                忘れられない特別な瞬間を創り出します。
+            </p>
+        </div>
+    </section>
+
+    <!-- 事業セクション -->
+    <section class="business" id="business">
+        <div class="business-header">
+            <p class="section-label fade-in">Our Business</p>
+            <h2 class="business-title fade-in">事業紹介</h2>
+        </div>
+        <div class="business-grid">
+            <div class="business-card fade-in">
+                <div class="card-number">01</div>
+                <h3 class="card-title">レストラン事業</h3>
+                <p class="card-subtitle">Restaurant</p>
+                <p class="card-desc">
+                    全国20店舗のレストランを展開。
+                    フランス料理・イタリア料理の最高峰として、
+                    一流シェフが織りなす美食体験をお届けします。
+                </p>
+            </div>
+            <div class="business-card fade-in">
+                <div class="card-number">02</div>
+                <h3 class="card-title">ホテル事業</h3>
+                <p class="card-subtitle">Hotels & Resorts</p>
+                <p class="card-desc">
+                    THE HIRAMATSU HOTELS & RESORTSとして
+                    全国6施設を運営。食とおもてなしが融合した
+                    唯一無二のラグジュアリー体験を提供します。
+                </p>
+            </div>
+            <div class="business-card fade-in">
+                <div class="card-number">03</div>
+                <h3 class="card-title">ブライダル事業</h3>
+                <p class="card-subtitle">Wedding</p>
+                <p class="card-desc">
+                    1994年より展開するレストランウエディング。
+                    美食と洗練された空間で、
+                    人生最良の日を彩ります。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ブランドセクション -->
+    <section class="brands" id="brands">
+        <div class="brands-header">
+            <p class="section-label fade-in" style="color: var(--gold);">Our Brands</p>
+            <h2 class="brands-title fade-in">ブランド</h2>
+            <p class="brands-subtitle fade-in">Defining Culinary Excellence</p>
+        </div>
+        <div class="brands-list">
+            <div class="brand-item fade-in">
+                <p class="brand-name">Restaurant Hiramatsu</p>
+                <p class="brand-type">フレンチ</p>
+            </div>
+            <div class="brand-item fade-in">
+                <p class="brand-name">Ristorante ASO</p>
+                <p class="brand-type">イタリアン</p>
+            </div>
+            <div class="brand-item fade-in">
+                <p class="brand-name">Paul Bocuse</p>
+                <p class="brand-type">ブラッスリー</p>
+            </div>
+            <div class="brand-item fade-in">
+                <p class="brand-name">Auberge de l'ill</p>
+                <p class="brand-type">オーベルジュ</p>
+            </div>
+            <div class="brand-item fade-in">
+                <p class="brand-name">THE HIRAMATSU</p>
+                <p class="brand-type">ホテル & リゾート</p>
+            </div>
+            <div class="brand-item fade-in">
+                <p class="brand-name">Juttoku-an</p>
+                <p class="brand-type">和食</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 数字セクション -->
+    <section class="numbers">
+        <div class="numbers-grid">
+            <div class="number-item fade-in">
+                <p class="number-value">1982</p>
+                <p class="number-unit">Year</p>
+                <p class="number-label">創業</p>
+            </div>
+            <div class="number-item fade-in">
+                <p class="number-value">20</p>
+                <p class="number-unit">Restaurants</p>
+                <p class="number-label">レストラン店舗数</p>
+            </div>
+            <div class="number-item fade-in">
+                <p class="number-value">6</p>
+                <p class="number-unit">Hotels</p>
+                <p class="number-label">ホテル施設数</p>
+            </div>
+            <div class="number-item fade-in">
+                <p class="number-value">733</p>
+                <p class="number-unit">Employees</p>
+                <p class="number-label">従業員数</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 沿革セクション -->
+    <section class="history" id="history">
+        <div class="history-header">
+            <p class="section-label fade-in">Our History</p>
+            <h2 class="history-title fade-in">沿革</h2>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">1982</div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>創業</h4>
+                    <p>西麻布に「ひらまつ亭」を開店</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1988</div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>レストランひらまつ誕生</h4>
+                    <p>広尾に移転し「レストランひらまつ」と改名</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1997</div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>イタリアン事業開始</h4>
+                    <p>代官山に「リストランテASO」開店</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2003</div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>株式上場</h4>
+                    <p>JASDAQ市場に株式を上場</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2016</div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>ホテル事業開始</h4>
+                    <p>THE HIRAMATSU HOTELS & RESORTS 賢島 開業</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2025</div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>中期経営計画2030</h4>
+                    <p>新たな成長ステージへ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <p class="footer-logo">HIRAMATSU</p>
+                <p class="footer-tagline">
+                    美しい味を、未来へ。<br>
+                    食の可能性を広げ、心ゆさぶる「時」を提供する。<br>
+                    株式会社ひらまつは、最高の料理とおもてなしで<br>
+                    皆様の特別な瞬間を創造いたします。
+                </p>
+            </div>
+            <div class="footer-section">
+                <h5>Company</h5>
+                <ul>
+                    <li><a href="#">会社概要</a></li>
+                    <li><a href="#">経営理念</a></li>
+                    <li><a href="#">IR情報</a></li>
+                    <li><a href="#">採用情報</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h5>Contact</h5>
+                <ul>
+                    <li><a href="#">〒150-0013</a></li>
+                    <li><a href="#">東京都渋谷区恵比寿</a></li>
+                    <li><a href="#">四丁目17番3号</a></li>
+                    <li><a href="#">TEL: 03-5793-8818</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copyright">© 2025 Hiramatsu Inc. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ローディングアニメーション
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 2000);
+        });
+
+        // ナビゲーションスクロール効果
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // フェードインアニメーション
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .timeline-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // スムーズスクロール
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 数字カウントアップアニメーション
+        const animateNumbers = () => {
+            const numbers = document.querySelectorAll('.number-value');
+            numbers.forEach(num => {
+                const target = parseInt(num.textContent);
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                
+                const updateNumber = () => {
+                    current += step;
+                    if (current < target) {
+                        num.textContent = Math.floor(current);
+                        requestAnimationFrame(updateNumber);
+                    } else {
+                        num.textContent = target;
+                    }
+                };
+                
+                updateNumber();
+            });
+        };
+
+        const numbersSection = document.querySelector('.numbers');
+        const numbersObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                animateNumbers();
+                numbersObserver.unobserve(numbersSection);
+            }
+        }, { threshold: 0.5 });
+
+        numbersObserver.observe(numbersSection);
+    </script>
+</body>
+</html>
